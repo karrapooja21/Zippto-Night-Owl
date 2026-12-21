@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 import re
 import altair as alt
