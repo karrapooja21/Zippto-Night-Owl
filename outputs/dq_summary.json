@@ -1,0 +1,34 @@
+{
+  "raw_rows": 340249,
+  "exact_duplicate_rows": 1133,
+  "non_exact_duplicate_rows": 2569,
+  "total_duplicate_order_id_rows_removed": 3702,
+  "duplicates_removed_by_status": {
+    "DELIVERED": 3477,
+    "REFUNDED": 123,
+    "CANCELLED": 102
+  },
+  "duplicate_test_rows_removed": 17,
+  "rows_after_dedup": 336547,
+  "utc_rows_raw": 102224,
+  "ist_rows_raw": 238025,
+  "city_non_canonical_raw_rows": 102359,
+  "test_rows_raw": 917,
+  "test_rows_unique": 900,
+  "test_unique_by_status": {
+    "DELIVERED": 870,
+    "CANCELLED": 30
+  },
+  "refund_rows_raw": 10128,
+  "refund_rows_unique": 10005,
+  "cancelled_rows_raw": 8793,
+  "cancelled_rows_unique_real": 8661,
+  "delivered_rows_raw": 321328,
+  "delivered_rows_clean": 316981,
+  "pre_launch_delivered_clean": 143255,
+  "since_launch_day_delivered_clean": 144383,
+  "since_launch_night_delivered_clean": 29343,
+  "store_nights_total": 896,
+  "store_nights_zero_orders": 0,
+  "total_night_store_cost_inr": 2060800.0
+}

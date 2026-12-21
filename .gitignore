@@ -1,0 +1,11 @@
+# Raw archive & large local SQLite DB (keep cleaned parquet for Streamlit Cloud)
+zippto_night_owl_v1.1.zip
+data/raw/orders.csv
+data/cleaned/zippto.db
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+.vscode/
+.streamlit/secrets.toml

@@ -1,0 +1,17 @@
+{
+  "naive_all_delivered": 321328,
+  "clean_all_delivered": 316981,
+  "naive_exact_dups": 1133,
+  "true_order_id_dups": 3702,
+  "naive_night_orders": 24154,
+  "clean_night_orders": 29343,
+  "naive_night_aov": 488.1037347851287,
+  "clean_night_aov": 475.07597246361996,
+  "naive_night_refund_rate_pct": 4.128861805003683,
+  "clean_night_refund_rate_pct": 2.718752410706824,
+  "raw_rows_in_closed_04_06_window": 4377,
+  "cuped_ols_is_fd_coef": 0.0968340644362977,
+  "cuped_ols_is_fd_se": 0.015119657819857706,
+  "cuped_ols_is_fd_p": 1.5244006057457682e-10,
+  "cuped_ols_signup_days_p": 0.0984333558231687
+}
