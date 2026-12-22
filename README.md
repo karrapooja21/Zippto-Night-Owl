@@ -16,7 +16,14 @@ End-to-end analysis of **340,249 raw order rows** (316,981 cleaned delivered ord
 | **BLR + MUM (8) + HYD/GUR Hubs (2, 70% ret.)** | **₹25 fee** | **+₹3.39 L** | **+₹22.01 L** |
 
 ## Repository Structure
-- [`app.py`](app.py) — Interactive 5-tab Streamlit dashboard (Overview, Unit Economics & Drill-Down, Experiment & Novelty, Bonus Habit & 4-Week Forecast, Ask the Data chat & 12 Answers)
+- [`app.py`](app.py) — Flagship 6-tab Streamlit Executive Dashboard & 3D Command Center:
+  - **🌐 3D Command Center:** Interactive **3D Dark-Store Breakeven Twin** (all 28 stores + live breakeven plane) & **3D Hour × Week Demand & Margin Cityscape** (switchable Orders / CM / On-Time %), plus Stakeholder Lens Switcher (`Data Verdict`, `CFO View`, `Growth View`)
+  - **💰 Unit Economics & Simulator:** Live **What-If Pricing & Network Simulator** (delivery fee, rider cost, dark-store cost, AOV boost, store consolidation) driving an interactive **3D Profitability Surface**, margin waterfall, **SLA Asymmetry Toggle** (Promised vs 10m vs 15m), store drill-down & searchable order explorer
+  - **🧪 Experiment & Novelty:** SRM, city & A/A checks, signup-date flag + CUPED check, novelty decay curve, city lift, complete ITT/guardrails table & P&L counterfactuals
+  - **🧹 Data Quality & AI Audit:** Cleaning funnel, naive trap distortions, all 13 city spellings (incl. trailing spaces), and M7 AI judgment log
+  - **🔮 Habit, Forecast & Chat:** Night-to-day habit DiD, W17–W20 forecast with 95% PI & DoW profile (4.61% MAPE), and local **Ask the Data** chat with one-click prompt chips
+  - **📋 12 Answers & CFO Memo:** Verified Q1–Q12 table, SQL/Markdown/PDF download buttons, and embedded 1-page CFO Memo
+- [`ui/charts_3d.py`](ui/charts_3d.py) — Self-contained static high-DPI HTML5 Canvas 3D visualizations (zero CDN / offline-safe, crisp fixed isometric angle with hover tooltips)
 - [`report/zippto_night_owl_report.pdf`](report/zippto_night_owl_report.pdf) — Full executive report (Page 1 = standalone 1-page CFO memo, M1–M7 + Bonus)
 - [`report/zippto_night_owl_report.html`](report/zippto_night_owl_report.html) — Source HTML report with vector SVG charts
 - [`report/CFO_MEMO.md`](report/CFO_MEMO.md) — Standalone 1-page CFO Decision Memo (Markdown)
