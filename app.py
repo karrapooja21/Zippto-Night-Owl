@@ -4,13 +4,16 @@ import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 from ui.charts_3d import (
     render_3d_hour_week_cityscape,
     render_3d_profit_surface,
     render_3d_store_towers,
 )
+
+
+def render_html(html: str, height: int) -> None:
+    st.iframe(html, width="stretch", height=height)
 
 st.set_page_config(
     page_title="Zippto Night Owl — Executive Analytics & 3D Command Center",
@@ -175,6 +178,10 @@ D = load_data()
 orders_all = D["orders"]
 sn_all = D["store_nights"]
 stores_all = D["stores"]
+dq = D["dq"]
+nv = D["nv"]
+an = D["analysis"]
+fc_meta = an["bonus_forecast"]
 
 # ---------------------------------------------------------------------------
 # Sidebar Filters (Clean, Structured, With Presets + CSV Export)
@@ -314,8 +321,12 @@ with st.container(border=True):
     st.markdown("<div class='nav-divider'></div>", unsafe_allow_html=True)
     nav_cols = st.columns(len(NAV_ITEMS))
     for i, (key, label) in enumerate(NAV_ITEMS):
-        btn_type = "primary" if st.session_state.active_view == key else "secondary"
-        if nav_cols[i].button(label, key=f"hdr_nav_{key}", type=btn_type, width="stretch"):
+        if nav_cols[i].button(
+            label,
+            key=f"hdr_nav_{key}",
+            type="primary" if st.session_state.active_view == key else "secondary",
+            width="stretch",
+        ):
             st.session_state.active_view = key
             st.rerun()
 
@@ -411,7 +422,7 @@ if active_view == "3d":
     store_3d = stores_all.merge(st_night, on="store_id", how="left")
     store_3d["night_orders"] = store_3d["night_orders"].fillna(0).astype(int)
     store_3d["orders_per_night"] = store_3d["night_orders"] / n_days_active
-    components.html(render_3d_store_towers(store_3d, breakeven_orders=be_val, height=460), height=470, scrolling=False)
+    render_html(render_3d_store_towers(store_3d, breakeven_orders=be_val, height=460), height=470)
     st.caption(
         f"Hover any store tower for exact metrics. "
         f"Switch the Breakeven Plane dropdown above to see why **0 stores** clear the ₹0 free-delivery bar (61.7), "
@@ -419,7 +430,7 @@ if active_view == "3d":
     )
 
     st.subheader("3D Demand & Margin Cityscape (Hour × Week)")
-    components.html(render_3d_hour_week_cityscape(df, metric="orders", height=420), height=430, scrolling=False)
+    render_html(render_3d_hour_week_cityscape(df, metric="orders", height=420), height=430)
     st.caption("Static top view — toggle **Orders / CM / Order / On-Time %** inside the chart or hover any cell for details.")
 
     # Complementary clean 2D charts below
@@ -505,9 +516,9 @@ elif active_view == "ue":
         vcm_avg = 0.22 * (night_base["gmv"].mean()*(1+sim_aov_boost/100.0) - night_base["discount"].mean()) + sim_fee - sim_rider - 7.0
         be_sim = sim_store / vcm_avg if vcm_avg > 0 else np.inf
         sk3.metric("Simulated Breakeven", f"{be_sim:.1f} / night", f"Var CM {fmt_inr(vcm_avg)}")
-        components.html(
+        render_html(
             render_3d_profit_surface(sim_fee, sim_rider, sim_store, float(night_base["discount"].mean()), city_pins, height=380),
-            height=390, scrolling=False,
+            height=390,
         )
 
     st.dataframe(pd.DataFrame(sim_rows), width="stretch", hide_index=True)
@@ -607,7 +618,6 @@ elif active_view == "ue":
 # ==================== VIEW 3: EXPERIMENT & NOVELTY ====================
 elif active_view == "exp":
     st.subheader("Free Delivery vs Control (₹25 Fee) — Randomised Experiment Readout")
-    an = D["analysis"]
     r = an["randomisation"]
     e1, e2, e3, e4 = st.columns(4)
     e1.metric("SRM Check (50/50)", "PASS", f"50.23% FD · p = {r['srm_p']:.3f}")
@@ -668,8 +678,6 @@ elif active_view == "exp":
 
 # ==================== VIEW 4: DATA QUALITY & AI AUDIT ====================
 elif active_view == "dq":
-    dq = D["dq"]
-    nv = D["nv"]
     st.subheader("M1. Data Cleaning Funnel (340,249 Raw → 316,981 Clean Delivered)")
     funnel = pd.DataFrame([
         {"Stage": "1. Raw orders.csv", "Rows": dq["raw_rows"]},
@@ -746,7 +754,6 @@ elif active_view == "bonus":
 
     st.divider()
     st.subheader("Bonus 2: 4-Week Night Demand Forecast (W17–W20: 23 Nov – 20 Dec 2026)")
-    fc_meta = D["analysis"]["bonus_forecast"]
     f1, f2, f3 = st.columns(3)
     f1.metric("Steady-State 4-Wk Forecast", f"{fc_meta['model_ss_4w_total']:,.0f} orders", f"Trend {fc_meta['model_ss_daily_trend']:+.2f}/day")
     f2.metric("Full W9–W16 Trend Forecast", f"{fc_meta['model_all_4w_total']:,.0f} orders", f"Trend {fc_meta['model_all_daily_trend']:+.2f}/day")
